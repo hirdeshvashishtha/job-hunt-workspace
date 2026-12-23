@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, HttpUrl
 
 from .db import get_db, initialize
+from .cloud import cloud_guard, validate_cloud_config
 
 Status = Literal["lead", "applied", "screen", "interview", "offer", "rejected", "archived"]
 STATUSES = ["lead", "applied", "screen", "interview", "offer", "rejected", "archived"]
@@ -23,12 +24,19 @@ STATIC = Path(__file__).parent / "static"
 
 @asynccontextmanager
 async def lifespan(app):
+    validate_cloud_config()
     initialize()
     yield
 
 
 app = FastAPI(title="Job Hunt Workspace", version="0.1.0", lifespan=lifespan)
+app.middleware("http")(cloud_guard)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 class Application(BaseModel):

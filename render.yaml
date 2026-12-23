@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: job-hunt-workspace
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: jobhunt-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: CLOUD_MODE
+        value: "true"
+      - key: CLOUD_USERNAME
+        value: owner
+      - key: CLOUD_PASSWORD
+        generateValue: true
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: JOBHUNT_DB
+        value: /data/jobhunt.sqlite3
