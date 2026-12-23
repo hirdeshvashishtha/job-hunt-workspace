@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Job Hunt Workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><h1>Job Hunt Workspace</h1><p>Manage your applications, follow-ups and interview preparation.</p></header>
+  <main>
+    <p id="error" role="alert"></p>
+    <section><h2>Dashboard</h2><div id="counts" class="cards"></div>
+      <h3>Follow-ups due</h3><ul id="due"></ul>
+      <h3>Upcoming interviews</h3><ul id="interviews"></ul>
+    </section>
+    <section><h2 id="form-title">Add application</h2>
+      <form id="editor">
+        <label>Company <input name="company" required maxlength="200"></label>
+        <label>Role <input name="title" required maxlength="200"></label>
+        <label>Status <select name="status"></select></label>
+        <label>Job URL <input name="url" type="url" placeholder="https://"></label>
+        <label>Required skills (comma separated) <input name="skills"></label>
+        <label>Follow-up date <input name="follow_up" type="date"></label>
+        <label>Interview date <input name="interview" type="date"></label>
+        <label>Notes <textarea name="notes" maxlength="20000"></textarea></label>
+        <button type="submit">Save</button> <button type="button" id="cancel" hidden>Cancel edit</button>
+      </form>
+    </section>
+    <section><h2>Applications</h2>
+      <div class="filters">
+        <label>Search <input id="search" placeholder="Company or role"></label>
+        <label>Filter status <select id="filter"><option value="">All</option></select></label>
+        <a href="/api/export.csv">Export CSV</a>
+      </div>
+      <div id="applications"></div>
+    </section>
+    <section><h2>Skill comparison</h2>
+      <form id="match">
+        <label>Your skills <input name="user" required placeholder="Laravel, Azure, Docker"></label>
+        <label>Role skills <input name="job" required placeholder="Azure, Python"></label>
+        <button>Compare</button>
+      </form>
+      <pre id="match-result"></pre>
+    </section>
+    <section><h2>Application details</h2><div id="details">Choose History or Interview prep on an application.</div></section>
+  </main>
+</body>
+</html>
