@@ -3,8 +3,8 @@ import sqlite3
 from pathlib import Path
 
 
-def connect():
-    path = Path(os.getenv("JOBHUNT_DB", "data/jobhunt.sqlite3"))
+def connect(path=None):
+    path = Path(path or os.getenv("JOBHUNT_DB", "data/jobhunt.sqlite3"))
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=10)
     db.row_factory = sqlite3.Row
@@ -12,8 +12,8 @@ def connect():
     return db
 
 
-def initialize():
-    db = connect()
+def initialize(path=None):
+    db = connect(path)
     try:
         db.executescript("""
         CREATE TABLE IF NOT EXISTS applications (

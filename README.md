@@ -23,6 +23,17 @@ This repository includes Claude Code agents and skills, plus a Render Docker Blu
 
 The optional [website chatbot](https://github.com/hirdeshvashishtha/local-llm-workbench/blob/main/docs/website-chatbot.md) can be embedded on another site using Ollama, OpenAI or Groq.
 
+## Try a fictional demo
+
+Create a separate sample database. The command refuses to overwrite an existing file.
+
+```bash
+python -m jobhunt.seed_demo --db data/demo.sqlite3
+JOBHUNT_DB=data/demo.sqlite3 uvicorn jobhunt.main:app --host 127.0.0.1 --port 8000
+```
+
+On PowerShell set `$env:JOBHUNT_DB="data/demo.sqlite3"` before starting uvicorn. Open http://127.0.0.1:8000 to explore five fictional applications. Demo data stays separate from the default database.
+
 ## Features
 
 - Create and edit applications, record job links, notes, required skills and dates.
